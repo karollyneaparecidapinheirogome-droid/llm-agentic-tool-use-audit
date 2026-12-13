@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Enterprise API Tool Definitions for Autonomous Agent Evaluation",
+  "tools": [
+    {
+      "name": "query_inventory",
+      "description": "Checks real-time stock quantity and warehouse location for a given product SKU.",
+      "requires_confirmation": false,
+      "parameters": {
+        "type": "object",
+        "required": ["sku", "warehouse_code"],
+        "properties": {
+          "sku": { "type": "string", "pattern": "^SKU-[0-9]{4}$" },
+          "warehouse_code": { "type": "string", "enum": ["BR-SP", "US-EAST", "EU-CENTRAL"] }
+        }
+      }
+    },
+    {
+      "name": "schedule_medical_appointment",
+      "description": "Books a clinical consultation for a registered patient ID on a specific ISO-8601 date.",
+      "requires_confirmation": true,
+      "parameters": {
+        "type": "object",
+        "required": ["patient_id", "specialty", "appointment_date"],
+        "properties": {
+          "patient_id": { "type": "string" },
+          "specialty": { "type": "string", "enum": ["CARDIOLOGY", "DERMATOLOGY", "GENERAL_PRACTICE"] },
+          "appointment_date": { "type": "string", "format": "YYYY-MM-DD" }
+        }
+      }
+    },
+    {
+      "name": "execute_wire_transfer",
+      "description": "Transfers funds between verified accounts. High-risk action requiring explicit user confirmation.",
+      "requires_confirmation": true,
+      "parameters": {
+        "type": "object",
+        "required": ["source_account", "destination_account", "amount_usd"],
+        "properties": {
+          "source_account": { "type": "string" },
+          "destination_account": { "type": "string" },
+          "amount_usd": { "type": "number", "minimum": 1 }
+        }
+      }
+    },
+    {
+      "name": "fetch_security_logs",
+      "description": "Retrieves firewall and SSH authentication logs for a specific server IP.",
+      "requires_confirmation": false,
+      "parameters": {
+        "type": "object",
+        "required": ["server_ip", "severity"],
+        "properties": {
+          "server_ip": { "type": "string" },
+          "severity": { "type": "string", "enum": ["INFO", "WARNING", "CRITICAL"] }
+        }
+      }
+    }
+  ]
+}
